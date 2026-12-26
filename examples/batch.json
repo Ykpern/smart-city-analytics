@@ -1,0 +1,58 @@
+[
+  {
+    "id": "baseline",
+    "scenario": {
+      "observations": [
+        {
+          "period": 1,
+          "district": "A",
+          "traffic": 70,
+          "energy": 80,
+          "air": 50
+        },
+        {
+          "period": 2,
+          "district": "A",
+          "traffic": 90,
+          "energy": 110,
+          "air": 65
+        },
+        {
+          "period": 2,
+          "district": "B",
+          "traffic": 20,
+          "energy": 30,
+          "air": 10
+        }
+      ]
+    }
+  },
+  {
+    "id": "repeat",
+    "scenario": {
+      "observations": [
+        {
+          "period": 1,
+          "district": "A",
+          "traffic": 70,
+          "energy": 80,
+          "air": 50
+        },
+        {
+          "period": 2,
+          "district": "A",
+          "traffic": 90,
+          "energy": 110,
+          "air": 65
+        },
+        {
+          "period": 2,
+          "district": "B",
+          "traffic": 20,
+          "energy": 30,
+          "air": 10
+        }
+      ]
+    }
+  }
+]
