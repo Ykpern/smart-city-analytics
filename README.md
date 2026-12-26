@@ -8,20 +8,26 @@ Urban indicators are easier to compare when changes are grouped by district and 
 
 The core summary collects traffic, energy and air metrics by period and flags illustrative changes. The independent trend module groups observations by district, orders periods and compares first/last metric values, producing absolute and percentage change when the initial value is nonzero.
 
+### District trend calculation
+
+The independent trend report orders observations by district and computes first-to-last changes for each metric, guarding division by a zero baseline.
+
 ```mermaid
 flowchart TD
-    A["District period observations"]
-    B["Aggregate city indicators"]
-    C["Compare district-level trends"]
-    D["District change report"]
-    A --> B
-    A --> C
-    B --> D
-    C --> D
-    D --> E["CLI or local HTTP response"]
+    A["District and period observations"] --> B["Group records by district"]
+    B --> C["Sort each district by period"]
+    C --> D["Select first and last observations"]
+    D --> E["For traffic, energy and air compute absolute change"]
+    E --> F{"Initial metric value nonzero?"}
+    F -->|Yes| G["Calculate percent change"]
+    F -->|No| H["Return null percent change"]
+    G --> I["Record district metric trend"]
+    H --> I
+    I --> J{"More districts?"}
+    J -->|Yes| C
+    J -->|No| K["Count districts with comparable observations"]
+    K --> L["District trends report"]
 ```
-
-The two branches use the same input. `district_trends.py` contributes its own findings to the report assembled by `district_report.py`, so the results can be inspected side by side.
 
 ## Getting started
 
